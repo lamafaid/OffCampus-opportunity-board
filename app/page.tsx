@@ -275,46 +275,127 @@ function DetailModal({ item, open, onClose, bookmarked, onToggleBookmark, darkMo
 
 // ─── Hero Preview Card ─────────────────────────────────────────────────────────
 
-function HeroPreviewCard({ darkMode }: { darkMode: boolean }) {
-  const featured = MOCK_DATA[0];
+function HeroPreviewCard({ darkMode, onCardClick }: { darkMode: boolean; onCardClick: (item: Opportunity) => void }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [fading, setFading] = useState(false);
+
+  const goTo = (index: number) => {
+    setFading(true);
+    setTimeout(() => {
+      setActiveIndex((index + MOCK_DATA.length) % MOCK_DATA.length);
+      setFading(false);
+    }, 300);
+  };
+
+  useEffect(() => {
+    const timer = setInterval(() => goTo(activeIndex + 1), 3000);
+    return () => clearInterval(timer);
+  }, [activeIndex]);
+
+  const featured = MOCK_DATA[activeIndex];
   const cfg = CATEGORY_CONFIG[featured.category];
   const companyColor = COMPANY_COLORS[featured.company] || '#4f46e5';
+
   return (
     <Box sx={{ position: 'relative' }}>
       <Box sx={{ position: 'absolute', inset: -1, borderRadius: 4, background: 'linear-gradient(135deg, #4f46e540, #7c3aed20)', zIndex: 0 }} />
-      <Box sx={{ position: 'relative', zIndex: 1, bgcolor: darkMode ? '#1a1a2e' : '#fff', borderRadius: 4, border: `1px solid ${darkMode ? '#ffffff10' : '#e8edf5'}`, p: 3, boxShadow: darkMode ? '0 24px 64px rgba(0,0,0,0.4)' : '0 24px 64px rgba(79,70,229,0.12)' }}>
+      <Box
+        onClick={() => onCardClick(featured)}
+        sx={{
+          position: 'relative', zIndex: 1, bgcolor: darkMode ? '#1a1a2e' : '#fff',
+          borderRadius: 4, border: `1px solid ${darkMode ? '#ffffff10' : '#e8edf5'}`,
+          p: 3, cursor: 'pointer',
+          boxShadow: darkMode ? '0 24px 64px rgba(0,0,0,0.4)' : '0 24px 64px rgba(79,70,229,0.12)',
+          opacity: fading ? 0 : 1,
+          transform: fading ? 'translateY(6px)' : 'translateY(0)',
+          transition: 'opacity 0.3s ease, transform 0.3s ease',
+          '&:hover': { transform: fading ? 'translateY(6px)' : 'translateY(-2px)' },
+        }}>
+
+        {/* Top row */}
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
-          <Chip icon={cfg.icon} label={featured.category} size="small" sx={{ bgcolor: darkMode ? cfg.darkBg : cfg.lightColor, color: cfg.color, fontWeight: 700, border: `1px solid ${cfg.color}30`, fontSize: '0.7rem' }} />
+          <Chip icon={cfg.icon} label={featured.category} size="small"
+            sx={{ bgcolor: darkMode ? cfg.darkBg : cfg.lightColor, color: cfg.color, fontWeight: 700, border: `1px solid ${cfg.color}30`, fontSize: '0.7rem' }} />
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
             <StarIcon sx={{ fontSize: 13, color: '#f59e0b' }} />
             <Typography variant="caption" sx={{ fontWeight: 700, color: darkMode ? '#64748b' : '#94a3b8' }}>Featured</Typography>
           </Box>
         </Box>
+
+        {/* Company + Title */}
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.5 }}>
-          <Avatar sx={{ bgcolor: companyColor, width: 40, height: 40, fontSize: '0.75rem', fontWeight: 900 }}>{COMPANY_INITIALS(featured.company)}</Avatar>
+          <Avatar sx={{ bgcolor: companyColor, width: 40, height: 40, fontSize: '0.75rem', fontWeight: 900 }}>
+            {COMPANY_INITIALS(featured.company)}
+          </Avatar>
           <Box>
-            <Typography sx={{ fontWeight: 800, fontSize: '0.9rem', color: darkMode ? '#f1f5f9' : '#0f172a', lineHeight: 1.2 }}>{featured.title}</Typography>
-            <Typography variant="caption" sx={{ color: darkMode ? '#475569' : '#94a3b8', fontWeight: 500 }}>{featured.company}</Typography>
+            <Typography sx={{ fontWeight: 800, fontSize: '0.9rem', color: darkMode ? '#f1f5f9' : '#0f172a', lineHeight: 1.2 }}>
+              {featured.title}
+            </Typography>
+            <Typography variant="caption" sx={{ color: darkMode ? '#475569' : '#94a3b8', fontWeight: 500 }}>
+              {featured.company}
+            </Typography>
           </Box>
         </Box>
+
+        {/* Tags */}
         <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mb: 2 }}>
-          <Chip icon={<LocationOnIcon />} label={featured.location} size="small" variant="outlined" sx={{ fontSize: '0.68rem', color: darkMode ? '#475569' : '#94a3b8', borderColor: darkMode ? '#1e293b' : '#e8edf5' }} />
-          <Chip label="💰 Paid" size="small" sx={{ fontSize: '0.68rem', bgcolor: darkMode ? '#05966918' : '#f0fdf4', color: '#059669', border: '1px solid #05966930', fontWeight: 600 }} />
+          <Chip icon={<LocationOnIcon />} label={featured.location} size="small" variant="outlined"
+            sx={{ fontSize: '0.68rem', color: darkMode ? '#475569' : '#94a3b8', borderColor: darkMode ? '#1e293b' : '#e8edf5' }} />
+          <Chip
+            label={featured.isPaid ? '💰 Paid' : 'Unpaid'} size="small"
+            sx={{
+              fontSize: '0.68rem',
+              bgcolor: featured.isPaid ? (darkMode ? '#05966918' : '#f0fdf4') : 'transparent',
+              color: featured.isPaid ? '#059669' : (darkMode ? '#475569' : '#94a3b8'),
+              border: `1px solid ${featured.isPaid ? '#05966930' : (darkMode ? '#1e293b' : '#e8edf5')}`,
+              fontWeight: 600,
+            }} />
         </Box>
+
+        {/* Footer row */}
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', pt: 2, borderTop: `1px solid ${darkMode ? '#ffffff08' : '#f1f5f9'}` }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, color: darkMode ? '#334155' : '#94a3b8' }}>
             <AccessTimeFilledIcon sx={{ fontSize: 12 }} />
-            <Typography variant="caption" sx={{ fontWeight: 600, fontSize: '0.7rem' }}>{formatPostedDate(featured.postedDaysAgo)}</Typography>
+            <Typography variant="caption" sx={{ fontWeight: 600, fontSize: '0.7rem' }}>
+              {formatPostedDate(featured.postedDaysAgo)}
+            </Typography>
           </Box>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, color: cfg.color }}>
             <Typography variant="caption" sx={{ fontWeight: 800, fontSize: '0.75rem' }}>View role</Typography>
             <ArrowRightAltIcon sx={{ fontSize: 15 }} />
           </Box>
         </Box>
+
+        {/* Prev / Next + Dots */}
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1.5, mt: 2 }}
+          onClick={(e) => e.stopPropagation()}>
+          <IconButton size="small" onClick={() => goTo(activeIndex - 1)}
+            sx={{ width: 26, height: 26, bgcolor: darkMode ? '#ffffff10' : '#f1f5f9', color: darkMode ? '#64748b' : '#94a3b8', '&:hover': { bgcolor: cfg.color, color: '#fff' }, transition: 'all 0.2s' }}>
+            <ArrowForwardIcon sx={{ fontSize: 13, transform: 'rotate(180deg)' }} />
+          </IconButton>
+
+          <Box sx={{ display: 'flex', gap: 0.8 }}>
+            {MOCK_DATA.map((_, i) => (
+              <Box key={i} onClick={() => goTo(i)}
+                sx={{
+                  width: i === activeIndex ? 16 : 6, height: 6, borderRadius: 3,
+                  bgcolor: i === activeIndex ? cfg.color : (darkMode ? '#334155' : '#e2e8f0'),
+                  transition: 'all 0.3s ease', cursor: 'pointer',
+                }} />
+            ))}
+          </Box>
+
+          <IconButton size="small" onClick={() => goTo(activeIndex + 1)}
+            sx={{ width: 26, height: 26, bgcolor: darkMode ? '#ffffff10' : '#f1f5f9', color: darkMode ? '#64748b' : '#94a3b8', '&:hover': { bgcolor: cfg.color, color: '#fff' }, transition: 'all 0.2s' }}>
+            <ArrowForwardIcon sx={{ fontSize: 13 }} />
+          </IconButton>
+        </Box>
       </Box>
+
+      {/* Floating badge */}
       <Box sx={{ position: 'absolute', bottom: -18, right: -18, zIndex: 2, bgcolor: darkMode ? '#13131f' : '#fff', border: `1px solid ${darkMode ? '#ffffff10' : '#e8edf5'}`, borderRadius: 3, p: 1.5, boxShadow: darkMode ? '0 8px 32px rgba(0,0,0,0.4)' : '0 8px 32px rgba(0,0,0,0.08)', display: 'flex', alignItems: 'center', gap: 1.5, minWidth: 190 }}>
         <Box sx={{ position: 'relative', width: 32, height: 32, flexShrink: 0 }}>
-          <Box sx={{ position: 'absolute', inset: 0, borderRadius: '50%', bgcolor: '#05966930', animation: 'pulse-ring 2s ease-out infinite', '@keyframes pulse-ring': { '0%': { transform: 'scale(1)', opacity: 0.6 }, '100%': { transform: 'scale(1.9)', opacity: 0 } } }} />
+          <Box sx={{ position: 'absolute', inset: 0, borderRadius: '50%', bgcolor: '#05966930', animation: 'pulse-ring 2s ease-out infinite' }} />
           <Box sx={{ position: 'relative', zIndex: 1, width: 32, height: 32, borderRadius: '50%', bgcolor: '#05966918', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <TrendingUpIcon sx={{ fontSize: 16, color: '#059669' }} />
           </Box>
@@ -424,8 +505,7 @@ function OpportunityCard({ item, bookmarked, onToggleBookmark, onClick, darkMode
             transition: swiping ? 'none' : 'all 0.2s',
             transform: swiping ? `translateX(${swipeX}px)` : 'none',
             animation: `fadeUp 0.4s ease ${index * 0.04}s both`,
-            '@keyframes fadeUp': { from: { opacity: 0, transform: 'translateY(12px)' }, to: { opacity: 1, transform: 'translateY(0)' } },
-            // Gradient border on hover
+            
             background: hovered
               ? darkMode
                 ? `linear-gradient(${darkMode ? '#1a1a2e' : '#fff'}, ${darkMode ? '#1a1a2e' : '#fff'}) padding-box, linear-gradient(135deg, ${cfg.color}, ${cfg.color}80) border-box`
@@ -477,7 +557,6 @@ function OpportunityCard({ item, bookmarked, onToggleBookmark, onClick, darkMode
           transition: swiping ? 'none' : 'all 0.25s cubic-bezier(0.4,0,0.2,1)',
           animation: `fadeUp 0.5s ease ${index * 0.07}s both`,
           position: 'relative',
-          '@keyframes fadeUp': { from: { opacity: 0, transform: 'translateY(20px)' }, to: { opacity: 1, transform: 'translateY(0)' } },
           transform: swiping ? `translateX(${swipeX}px)` : (hovered ? 'translateY(-4px)' : 'translateY(0)'),
           '&::before': { content: '""', position: 'absolute', left: 0, top: 0, bottom: 0, width: '4px', background: cfg.color, opacity: hovered ? 1 : 0, transition: 'opacity 0.25s', borderRadius: '3px 0 0 3px' },
         }}>
@@ -487,7 +566,7 @@ function OpportunityCard({ item, bookmarked, onToggleBookmark, onClick, darkMode
               <Chip icon={cfg.icon} label={item.category} size="small"
                 sx={{ bgcolor: hovered ? cfg.color : (darkMode ? cfg.darkBg : cfg.lightColor), color: hovered ? '#fff' : cfg.color, fontWeight: 700, border: `1px solid ${cfg.color}30`, fontSize: '0.7rem', transition: 'all 0.2s' }} />
               {item.isNew && (
-                <Box sx={{ px: 0.8, py: 0.25, borderRadius: 1, bgcolor: '#4f46e5', fontSize: '0.58rem', fontWeight: 900, color: '#fff', letterSpacing: 0.8, lineHeight: 1.6, animation: 'new-pulse 2.5s ease-in-out infinite', '@keyframes new-pulse': { '0%, 100%': { opacity: 1 }, '50%': { opacity: 0.55 } } }}>NEW</Box>
+                <Box sx={{ px: 0.8, py: 0.25, borderRadius: 1, bgcolor: '#4f46e5', fontSize: '0.58rem', fontWeight: 900, color: '#fff', letterSpacing: 0.8, lineHeight: 1.6, animation: 'new-pulse 2.5s ease-in-out infinite' }}>NEW</Box>
               )}
             </Box>
             <Tooltip title={bookmarked ? 'Remove' : 'Save'}>
@@ -801,20 +880,6 @@ const addToast = useCallback((msg: string, type: 'success' | 'info') => {
     <ThemeProvider theme={theme}>
       <Box sx={{ minHeight: '100vh', bgcolor: darkMode ? '#0d0d1a' : '#f8fafc', transition: 'background 0.3s' }}>
 
-        {/* Global keyframes for aurora */}
-        <style>{`
-          @keyframes aurora-shift {
-            0%   { background-position: 0% 50%; }
-            50%  { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-          }
-          @keyframes headline-shimmer {
-            0%   { background-position: 0% 50%; }
-            50%  { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-          }
-        `}</style>
-
         {/* NAVBAR */}
         <Box sx={{ position: 'sticky', top: 0, zIndex: 100, bgcolor: darkMode ? 'rgba(13,13,26,0.95)' : 'rgba(255,255,255,0.95)', backdropFilter: 'blur(16px)', borderBottom: `1px solid ${darkMode ? '#ffffff0e' : '#f1f5f9'}` }}>
           <Box sx={{ maxWidth: 1200, mx: 'auto', px: { xs: 2, md: 4 }, py: 1.2, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2 }}>
@@ -904,8 +969,7 @@ const addToast = useCallback((msg: string, type: 'success' | 'info') => {
               </Grid>
               {!isMobile && (
                 <Grid size={{ md: 6 }}>
-                  <Box sx={{ pl: { md: 4 }, pr: { md: 2 }, pt: 2, pb: 4 }}><HeroPreviewCard darkMode={darkMode} /></Box>
-                </Grid>
+                <Box sx={{ pl: { md: 4 }, pr: { md: 2 }, pt: 2, pb: 4 }}><HeroPreviewCard darkMode={darkMode} onCardClick={(item) => { setSelectedItem(item); setModalOpen(true); }} /></Box>                </Grid>
               )}
             </Grid>
           </Box>

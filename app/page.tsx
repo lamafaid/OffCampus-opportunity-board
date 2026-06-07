@@ -36,8 +36,6 @@ import ClearIcon from '@mui/icons-material/Clear';
 import ViewListIcon from '@mui/icons-material/ViewList';
 import GridViewIcon from '@mui/icons-material/GridView';
 
-// ─── Data ─────────────────────────────────────────────────────────────────────
-
 interface Opportunity {
   id: number;
   title: string;
@@ -81,8 +79,6 @@ const COMPANY_COLORS: Record<string, string> = {
 const COMPANY_INITIALS = (name: string) =>
   name.split(' ').map((w: string) => w[0]).join('').slice(0, 2).toUpperCase();
 
-// ─── Animated Counter ──────────────────────────────────────────────────────────
-
 function AnimatedCounter({ target, color }: { target: number; color: string }) {
   const [count, setCount] = useState(0);
   useEffect(() => {
@@ -97,8 +93,6 @@ function AnimatedCounter({ target, color }: { target: number; color: string }) {
   }, [target]);
   return <Typography variant="h4" sx={{ fontWeight: 900, color, lineHeight: 1, letterSpacing: '-1px' }}>{count}</Typography>;
 }
-
-// ─── Skeleton Card ─────────────────────────────────────────────────────────────
 
 function SkeletonCard({ darkMode }: { darkMode: boolean }) {
   return (
@@ -121,8 +115,6 @@ function SkeletonCard({ darkMode }: { darkMode: boolean }) {
     </Card>
   );
 }
-
-// ─── Search Bar ────────────────────────────────────────────────────────────────
 
 function SearchBar({ search, setSearch, searchRef, filteredCount, isMobile, darkMode, compact = false }: {
   search: string; setSearch: (v: string) => void;
@@ -190,8 +182,6 @@ function SearchBar({ search, setSearch, searchRef, filteredCount, isMobile, dark
   );
 }
 
-// ─── Sticky Search Bar ─────────────────────────────────────────────────────────
-
 function StickySearchBar({ search, setSearch, searchRef, filteredCount, totalCount, isMobile, darkMode, visible }: {
   search: string; setSearch: (v: string) => void;
   searchRef: React.RefObject<HTMLInputElement | null>;
@@ -217,8 +207,6 @@ function StickySearchBar({ search, setSearch, searchRef, filteredCount, totalCou
     </Fade>
   );
 }
-
-// ─── Detail Modal ──────────────────────────────────────────────────────────────
 
 function DetailModal({ item, open, onClose, bookmarked, onToggleBookmark, darkMode, onShare }: {
   item: Opportunity | null; open: boolean; onClose: () => void;
@@ -273,8 +261,6 @@ function DetailModal({ item, open, onClose, bookmarked, onToggleBookmark, darkMo
   );
 }
 
-// ─── Hero Preview Card ─────────────────────────────────────────────────────────
-
 function HeroPreviewCard({ darkMode, onCardClick }: { darkMode: boolean; onCardClick: (item: Opportunity) => void }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [fading, setFading] = useState(false);
@@ -311,8 +297,6 @@ function HeroPreviewCard({ darkMode, onCardClick }: { darkMode: boolean; onCardC
           transition: 'opacity 0.3s ease, transform 0.3s ease',
           '&:hover': { transform: fading ? 'translateY(6px)' : 'translateY(-2px)' },
         }}>
-
-        {/* Top row */}
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
           <Chip icon={cfg.icon} label={featured.category} size="small"
             sx={{ bgcolor: darkMode ? cfg.darkBg : cfg.lightColor, color: cfg.color, fontWeight: 700, border: `1px solid ${cfg.color}30`, fontSize: '0.7rem' }} />
@@ -321,8 +305,6 @@ function HeroPreviewCard({ darkMode, onCardClick }: { darkMode: boolean; onCardC
             <Typography variant="caption" sx={{ fontWeight: 700, color: darkMode ? '#64748b' : '#94a3b8' }}>Featured</Typography>
           </Box>
         </Box>
-
-        {/* Company + Title */}
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.5 }}>
           <Avatar sx={{ bgcolor: companyColor, width: 40, height: 40, fontSize: '0.75rem', fontWeight: 900 }}>
             {COMPANY_INITIALS(featured.company)}
@@ -336,8 +318,6 @@ function HeroPreviewCard({ darkMode, onCardClick }: { darkMode: boolean; onCardC
             </Typography>
           </Box>
         </Box>
-
-        {/* Tags */}
         <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mb: 2 }}>
           <Chip icon={<LocationOnIcon />} label={featured.location} size="small" variant="outlined"
             sx={{ fontSize: '0.68rem', color: darkMode ? '#475569' : '#94a3b8', borderColor: darkMode ? '#1e293b' : '#e8edf5' }} />
@@ -351,8 +331,6 @@ function HeroPreviewCard({ darkMode, onCardClick }: { darkMode: boolean; onCardC
               fontWeight: 600,
             }} />
         </Box>
-
-        {/* Footer row */}
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', pt: 2, borderTop: `1px solid ${darkMode ? '#ffffff08' : '#f1f5f9'}` }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, color: darkMode ? '#334155' : '#94a3b8' }}>
             <AccessTimeFilledIcon sx={{ fontSize: 12 }} />
@@ -365,7 +343,6 @@ function HeroPreviewCard({ darkMode, onCardClick }: { darkMode: boolean; onCardC
             <ArrowRightAltIcon sx={{ fontSize: 15 }} />
           </Box>
         </Box>
-
         {/* Prev / Next + Dots */}
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1.5, mt: 2 }}
           onClick={(e) => e.stopPropagation()}>
@@ -373,25 +350,18 @@ function HeroPreviewCard({ darkMode, onCardClick }: { darkMode: boolean; onCardC
             sx={{ width: 26, height: 26, bgcolor: darkMode ? '#ffffff10' : '#f1f5f9', color: darkMode ? '#64748b' : '#94a3b8', '&:hover': { bgcolor: cfg.color, color: '#fff' }, transition: 'all 0.2s' }}>
             <ArrowForwardIcon sx={{ fontSize: 13, transform: 'rotate(180deg)' }} />
           </IconButton>
-
           <Box sx={{ display: 'flex', gap: 0.8 }}>
             {MOCK_DATA.map((_, i) => (
               <Box key={i} onClick={() => goTo(i)}
-                sx={{
-                  width: i === activeIndex ? 16 : 6, height: 6, borderRadius: 3,
-                  bgcolor: i === activeIndex ? cfg.color : (darkMode ? '#334155' : '#e2e8f0'),
-                  transition: 'all 0.3s ease', cursor: 'pointer',
-                }} />
+                sx={{ width: i === activeIndex ? 16 : 6, height: 6, borderRadius: 3, bgcolor: i === activeIndex ? cfg.color : (darkMode ? '#334155' : '#e2e8f0'), transition: 'all 0.3s ease', cursor: 'pointer' }} />
             ))}
           </Box>
-
           <IconButton size="small" onClick={() => goTo(activeIndex + 1)}
             sx={{ width: 26, height: 26, bgcolor: darkMode ? '#ffffff10' : '#f1f5f9', color: darkMode ? '#64748b' : '#94a3b8', '&:hover': { bgcolor: cfg.color, color: '#fff' }, transition: 'all 0.2s' }}>
             <ArrowForwardIcon sx={{ fontSize: 13 }} />
           </IconButton>
         </Box>
       </Box>
-
       {/* Floating badge */}
       <Box sx={{ position: 'absolute', bottom: -18, right: -18, zIndex: 2, bgcolor: darkMode ? '#13131f' : '#fff', border: `1px solid ${darkMode ? '#ffffff10' : '#e8edf5'}`, borderRadius: 3, p: 1.5, boxShadow: darkMode ? '0 8px 32px rgba(0,0,0,0.4)' : '0 8px 32px rgba(0,0,0,0.08)', display: 'flex', alignItems: 'center', gap: 1.5, minWidth: 190 }}>
         <Box sx={{ position: 'relative', width: 32, height: 32, flexShrink: 0 }}>
@@ -408,8 +378,6 @@ function HeroPreviewCard({ darkMode, onCardClick }: { darkMode: boolean; onCardC
     </Box>
   );
 }
-
-// ─── Company Logos Row ─────────────────────────────────────────────────────────
 
 function CompanyLogosRow({ darkMode }: { darkMode: boolean }) {
   return (
@@ -431,20 +399,13 @@ function CompanyLogosRow({ darkMode }: { darkMode: boolean }) {
   );
 }
 
-// ─── Category Section Divider ──────────────────────────────────────────────────
-
 function CategoryDivider({ category, count, darkMode }: { category: string; count: number; darkMode: boolean }) {
   const cfg = CATEGORY_CONFIG[category as keyof typeof CATEGORY_CONFIG];
   if (!cfg) return null;
   return (
     <Grid size={{ xs: 12 }}>
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 1, mt: 1 }}>
-        <Box sx={{
-          display: 'flex', alignItems: 'center', gap: 1,
-          px: 2, py: 0.8, borderRadius: 2,
-          bgcolor: darkMode ? cfg.darkBg : cfg.lightColor,
-          border: `1px solid ${cfg.color}30`,
-        }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, px: 2, py: 0.8, borderRadius: 2, bgcolor: darkMode ? cfg.darkBg : cfg.lightColor, border: `1px solid ${cfg.color}30` }}>
           <Box sx={{ color: cfg.color, display: 'flex', alignItems: 'center' }}>{cfg.icon}</Box>
           <Typography sx={{ fontWeight: 800, fontSize: '0.85rem', color: cfg.color }}>{category}</Typography>
           <Box sx={{ px: 0.8, py: 0.1, borderRadius: 1, bgcolor: cfg.color, minWidth: 20, textAlign: 'center' }}>
@@ -457,8 +418,6 @@ function CategoryDivider({ category, count, darkMode }: { category: string; coun
   );
 }
 
-// ─── Opportunity Card ──────────────────────────────────────────────────────────
-
 function OpportunityCard({ item, bookmarked, onToggleBookmark, onClick, darkMode, index, listView }: {
   item: Opportunity; bookmarked: boolean; onToggleBookmark: (e: React.MouseEvent) => void;
   onClick: () => void; darkMode: boolean; index: number; listView: boolean;
@@ -469,7 +428,6 @@ function OpportunityCard({ item, bookmarked, onToggleBookmark, onClick, darkMode
   const [swipeTriggered, setSwipeTriggered] = useState(false);
   const touchStartX = useRef<number | null>(null);
   const SWIPE_THRESHOLD = 72;
-
   const cfg = CATEGORY_CONFIG[item.category];
   const companyColor = COMPANY_COLORS[item.company] || '#4f46e5';
 
@@ -492,23 +450,18 @@ function OpportunityCard({ item, bookmarked, onToggleBookmark, onClick, darkMode
         <Box sx={{ position: 'absolute', inset: 0, borderRadius: 2.5, bgcolor: bookmarked ? '#dc262610' : '#4f46e510', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', pr: 2, opacity: swiping ? 1 : 0, transition: 'opacity 0.2s' }}>
           <BookmarkIcon sx={{ color: bookmarked ? '#dc2626' : '#4f46e5', fontSize: 24 }} />
         </Box>
-        <Box
-          onClick={onClick}
-          onMouseEnter={() => setHovered(true)}
-          onMouseLeave={() => setHovered(false)}
+        <Box onClick={onClick} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
           onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd}
           sx={{
-            display: 'flex', alignItems: 'center', gap: 2,
-            p: 2, borderRadius: 2.5, cursor: 'pointer',
+            display: 'flex', alignItems: 'center', gap: 2, p: 2, borderRadius: 2.5, cursor: 'pointer',
             bgcolor: hovered ? (darkMode ? cfg.color + '08' : cfg.color + '04') : (darkMode ? '#1a1a2e' : '#fff'),
             border: `1.5px solid ${hovered ? cfg.color + '50' : (darkMode ? '#ffffff0e' : '#e8edf5')}`,
             transition: swiping ? 'none' : 'all 0.2s',
             transform: swiping ? `translateX(${swipeX}px)` : 'none',
-            animation: `fadeUp 0.4s ease ${index * 0.04}s both`,
-            
+            animation: 'fadeUp 0.4s ease both',
             background: hovered
               ? darkMode
-                ? `linear-gradient(${darkMode ? '#1a1a2e' : '#fff'}, ${darkMode ? '#1a1a2e' : '#fff'}) padding-box, linear-gradient(135deg, ${cfg.color}, ${cfg.color}80) border-box`
+                ? `linear-gradient(${cfg.color + '08'}, ${cfg.color + '08'}) padding-box, linear-gradient(135deg, ${cfg.color}, ${cfg.color}80) border-box`
                 : `linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, ${cfg.color}, ${cfg.color}80) border-box`
               : undefined,
           }}>
@@ -516,7 +469,7 @@ function OpportunityCard({ item, bookmarked, onToggleBookmark, onClick, darkMode
           <Box sx={{ flex: 1, minWidth: 0 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.3 }}>
               <Typography sx={{ fontWeight: 800, fontSize: '0.9rem', color: darkMode ? '#f1f5f9' : '#0f172a', lineHeight: 1.3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.title}</Typography>
-              {item.isNew && <Box sx={{ px: 0.6, py: 0.15, borderRadius: 0.8, bgcolor: '#4f46e5', fontSize: '0.55rem', fontWeight: 900, color: '#fff', letterSpacing: 0.8, lineHeight: 1.6, flexShrink: 0 }}>NEW</Box>}
+              {item.isNew && <Box sx={{ px: 0.6, py: 0.15, borderRadius: 0.8, bgcolor: '#4f46e5', fontSize: '0.55rem', fontWeight: 900, color: '#fff', letterSpacing: 0.8, lineHeight: 1.6, flexShrink: 0, animation: 'new-pulse 2.5s ease-in-out infinite' }}>NEW</Box>}
             </Box>
             <Typography variant="caption" sx={{ color: darkMode ? '#475569' : '#94a3b8', fontWeight: 500 }}>{item.company}</Typography>
           </Box>
@@ -541,19 +494,13 @@ function OpportunityCard({ item, bookmarked, onToggleBookmark, onClick, darkMode
       <Box sx={{ position: 'absolute', inset: 0, borderRadius: 3, bgcolor: bookmarked ? '#dc262615' : '#4f46e515', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', pr: 2.5, opacity: swiping ? 1 : 0, transition: 'opacity 0.2s' }}>
         <BookmarkIcon sx={{ color: bookmarked ? '#dc2626' : '#4f46e5', fontSize: 28 }} />
       </Box>
-      <Card
-        onClick={onClick}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
+      <Card onClick={onClick} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
         onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd}
         sx={{
-          height: '100%', display: 'flex', flexDirection: 'column', cursor: 'pointer',
-          borderRadius: 3,
+          height: '100%', display: 'flex', flexDirection: 'column', cursor: 'pointer', borderRadius: 3,
           bgcolor: darkMode ? '#1a1a2e' : '#fff',
           border: `1.5px solid ${hovered ? cfg.color + '60' : (darkMode ? '#ffffff0e' : '#e8edf5')}`,
-          boxShadow: hovered
-            ? `0 16px 48px ${cfg.color}18`
-            : (darkMode ? 'none' : '0 1px 8px rgba(0,0,0,0.05)'),
+          boxShadow: hovered ? `0 16px 48px ${cfg.color}18` : (darkMode ? 'none' : '0 1px 8px rgba(0,0,0,0.05)'),
           transition: swiping ? 'none' : 'all 0.25s cubic-bezier(0.4,0,0.2,1)',
           animation: `fadeUp 0.5s ease ${index * 0.07}s both`,
           position: 'relative',
@@ -606,8 +553,6 @@ function OpportunityCard({ item, bookmarked, onToggleBookmark, onClick, darkMode
   );
 }
 
-// ─── Filter Drawer ─────────────────────────────────────────────────────────────
-
 function FilterDrawer({ open, onClose, darkMode, category, setCategory, locationFilter, setLocationFilter, paidOnly, setPaidOnly, sortBy, setSortBy }: {
   open: boolean; onClose: () => void; darkMode: boolean; category: string; setCategory: (v: string) => void;
   locationFilter: string; setLocationFilter: (v: string) => void; paidOnly: boolean; setPaidOnly: (v: boolean) => void; sortBy: string; setSortBy: (v: string) => void;
@@ -647,8 +592,6 @@ function FilterDrawer({ open, onClose, darkMode, category, setCategory, location
   );
 }
 
-// ─── Toast Queue ───────────────────────────────────────────────────────────────
-
 interface ToastItem { id: number; msg: string; type: 'success' | 'info'; }
 
 function ToastStack({ toasts, onClose }: { toasts: ToastItem[]; onClose: (id: number) => void }) {
@@ -662,8 +605,6 @@ function ToastStack({ toasts, onClose }: { toasts: ToastItem[]; onClose: (id: nu
     </Box>
   );
 }
-
-// ─── Scroll To Top ─────────────────────────────────────────────────────────────
 
 function ScrollToTop() {
   const [visible, setVisible] = useState(false);
@@ -684,8 +625,6 @@ function ScrollToTop() {
     </Fade>
   );
 }
-
-// ─── Nav Category Pills ────────────────────────────────────────────────────────
 
 function NavCategoryPills({ category, setCategory, counts, darkMode }: {
   category: string; setCategory: (v: string) => void;
@@ -715,8 +654,6 @@ function NavCategoryPills({ category, setCategory, counts, darkMode }: {
   );
 }
 
-// ─── Main Component ────────────────────────────────────────────────────────────
-
 export default function OpportunityBoard() {
   const router    = useRouter();
   const pathname  = usePathname();
@@ -738,7 +675,7 @@ export default function OpportunityBoard() {
   const [modalOpen, setModalOpen]               = useState(false);
   const [toasts, setToasts]                     = useState<ToastItem[]>([]);
   const [mounted, setMounted]                   = useState(false);
-  const [bookmarks, setBookmarks] = useState<number[]>([]);
+  const [bookmarks, setBookmarks]               = useState<number[]>([]);
   const [showStickySearch, setShowStickySearch] = useState(false);
   const [listView, setListView]                 = useState(false);
 
@@ -746,11 +683,11 @@ export default function OpportunityBoard() {
     setToasts(prev => prev.filter(t => t.id !== id));
   }, []);
 
-const addToast = useCallback((msg: string, type: 'success' | 'info') => {
-  const id = Date.now();
-  setToasts(prev => [...prev.slice(-2), { id, msg, type }]);
-  setTimeout(() => setToasts(prev => prev.filter(t => t.id !== id)), 4000);
-}, []);
+  const addToast = useCallback((msg: string, type: 'success' | 'info') => {
+    const id = Date.now();
+    setToasts(prev => [...prev.slice(-2), { id, msg, type }]);
+    setTimeout(() => setToasts(prev => prev.filter(t => t.id !== id)), 4000);
+  }, []);
 
   const handleShare = useCallback((item: Opportunity) => {
     const url = `${window.location.origin}${window.location.pathname}?listing=${item.id}`;
@@ -784,9 +721,7 @@ const addToast = useCallback((msg: string, type: 'success' | 'info') => {
   }, []);
 
   useEffect(() => { const t = setTimeout(() => setLoading(false), 1400); return () => clearTimeout(t); }, []);
-  useEffect(() => {
-    if (mounted) localStorage.setItem('opp-bookmarks', JSON.stringify(bookmarks));
-  }, [bookmarks, mounted]);
+  useEffect(() => { if (mounted) localStorage.setItem('opp-bookmarks', JSON.stringify(bookmarks)); }, [bookmarks, mounted]);
 
   useEffect(() => {
     const p = new URLSearchParams();
@@ -807,7 +742,6 @@ const addToast = useCallback((msg: string, type: 'success' | 'info') => {
       itemTitle = MOCK_DATA.find(d => d.id === id)?.title ?? '';
       return wasBookmarked ? prev.filter(b => b !== id) : [...prev, id];
     });
-    // Use setTimeout to run after state update, outside the render cycle
     setTimeout(() => {
       addToast(
         wasBookmarked ? `Removed "${itemTitle}"` : `Saved "${itemTitle}"`,
@@ -851,7 +785,6 @@ const addToast = useCallback((msg: string, type: 'success' | 'info') => {
     .filter((v, i, a) => a.indexOf(v) === i)
     .slice(0, 4);
 
-  // Build grouped items for category dividers
   const groupedItems: Array<{ type: 'divider'; category: string; count: number } | { type: 'item'; item: Opportunity; index: number }> = [];
   if (sortBy === 'category') {
     const cats = ['Internship', 'Student Club', 'Part-time'] as const;
@@ -900,7 +833,6 @@ const addToast = useCallback((msg: string, type: 'success' | 'info') => {
           </Box>
         </Box>
 
-        {/* STICKY SEARCH */}
         <StickySearchBar search={search} setSearch={setSearch} searchRef={searchRef}
           filteredCount={filteredData.length} totalCount={sourceData.length}
           isMobile={isMobile} darkMode={darkMode} visible={showStickySearch} />
@@ -910,35 +842,18 @@ const addToast = useCallback((msg: string, type: 'success' | 'info') => {
           borderBottom: `1px solid ${darkMode ? '#ffffff08' : '#f1f5f9'}`,
           pt: { xs: 6, md: 9 }, pb: { xs: 7, md: 10 }, px: { xs: 2, md: 4 },
           position: 'relative', overflow: 'hidden',
-          // Aurora / animated mesh for dark mode, clean white for light
-          bgcolor: darkMode ? 'transparent' : '#fff',
-          background: darkMode
-            ? 'linear-gradient(135deg, #0d0d1a 0%, #0d0d1a 100%)'
-            : '#fff',
+          bgcolor: darkMode ? '#0d0d1a' : '#fff',
         }}>
-          {/* Dark mode: aurora animated gradient */}
           {darkMode && (
-            <Box sx={{
-              position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none',
-              background: 'linear-gradient(125deg, #0d0d1a 0%, #1a0a2e 25%, #0d1a2e 50%, #0a1a1a 75%, #0d0d1a 100%)',
-              backgroundSize: '400% 400%',
-              animation: 'aurora-shift 12s ease infinite',
-            }} />
+            <Box sx={{ position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none', background: 'linear-gradient(125deg, #0d0d1a 0%, #1a0a2e 25%, #0d1a2e 50%, #0a1a1a 75%, #0d0d1a 100%)', backgroundSize: '400% 400%', animation: 'aurora-shift 12s ease infinite' }} />
           )}
-          {/* Dark mode: aurora color blobs */}
           {darkMode && <>
             <Box sx={{ position: 'absolute', top: '-10%', left: '20%', width: 500, height: 400, borderRadius: '50%', background: 'radial-gradient(ellipse, #4f46e530 0%, transparent 65%)', pointerEvents: 'none', zIndex: 0, filter: 'blur(40px)' }} />
             <Box sx={{ position: 'absolute', top: '20%', right: '10%', width: 400, height: 300, borderRadius: '50%', background: 'radial-gradient(ellipse, #7c3aed25 0%, transparent 65%)', pointerEvents: 'none', zIndex: 0, filter: 'blur(50px)' }} />
             <Box sx={{ position: 'absolute', bottom: '0%', left: '5%', width: 350, height: 250, borderRadius: '50%', background: 'radial-gradient(ellipse, #05966918 0%, transparent 65%)', pointerEvents: 'none', zIndex: 0, filter: 'blur(40px)' }} />
           </>}
-          {/* Light mode: subtle dot grid */}
-          {!darkMode && (
-            <Box sx={{ position: 'absolute', inset: 0, pointerEvents: 'none', backgroundImage: 'radial-gradient(circle, #e2e8f0 1px, transparent 1px)', backgroundSize: '28px 28px', opacity: 0.8, zIndex: 0 }} />
-          )}
-          {/* Light mode: center glow */}
-          {!darkMode && (
-            <Box sx={{ position: 'absolute', top: '10%', left: '50%', transform: 'translateX(-50%)', width: 600, height: 300, borderRadius: '50%', background: 'radial-gradient(ellipse, #4f46e508 0%, transparent 70%)', pointerEvents: 'none', zIndex: 0 }} />
-          )}
+          {!darkMode && <Box sx={{ position: 'absolute', inset: 0, pointerEvents: 'none', backgroundImage: 'radial-gradient(circle, #e2e8f0 1px, transparent 1px)', backgroundSize: '28px 28px', opacity: 0.8, zIndex: 0 }} />}
+          {!darkMode && <Box sx={{ position: 'absolute', top: '10%', left: '50%', transform: 'translateX(-50%)', width: 600, height: 300, borderRadius: '50%', background: 'radial-gradient(ellipse, #4f46e508 0%, transparent 70%)', pointerEvents: 'none', zIndex: 0 }} />}
 
           <Box sx={{ maxWidth: 1200, mx: 'auto', position: 'relative', zIndex: 1 }}>
             <Grid container spacing={{ xs: 4, md: 8 }} sx={{ alignItems: 'center' }}>
@@ -949,15 +864,7 @@ const addToast = useCallback((msg: string, type: 'success' | 'info') => {
                 </Box>
                 <Typography sx={{ fontWeight: 900, lineHeight: 1.05, mb: 2, fontSize: { xs: '2.4rem', md: '3.6rem' }, letterSpacing: '-2px', color: darkMode ? '#f8fafc' : '#0f172a' }}>
                   Find your<br />
-                  {/* Animated shimmer gradient on headline */}
-                  <Box component="span" sx={{
-                    background: 'linear-gradient(90deg, #4f46e5, #7c3aed, #a855f7, #4f46e5)',
-                    backgroundSize: '300% 100%',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    backgroundClip: 'text',
-                    animation: 'headline-shimmer 4s ease infinite',
-                  }}>next move.</Box>
+                  <Box component="span" sx={{ background: 'linear-gradient(90deg, #4f46e5, #7c3aed, #a855f7, #4f46e5)', backgroundSize: '300% 100%', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', animation: 'headline-shimmer 4s ease infinite' }}>next move.</Box>
                 </Typography>
                 <Typography variant="body1" sx={{ color: darkMode ? '#64748b' : '#64748b', lineHeight: 1.8, mb: 4, maxWidth: 460, fontSize: '1.05rem' }}>
                   Internships, part-time roles, and student clubs — curated for ambitious students across Egypt.
@@ -969,7 +876,10 @@ const addToast = useCallback((msg: string, type: 'success' | 'info') => {
               </Grid>
               {!isMobile && (
                 <Grid size={{ md: 6 }}>
-                <Box sx={{ pl: { md: 4 }, pr: { md: 2 }, pt: 2, pb: 4 }}><HeroPreviewCard darkMode={darkMode} onCardClick={(item) => { setSelectedItem(item); setModalOpen(true); }} /></Box>                </Grid>
+                  <Box sx={{ pl: { md: 4 }, pr: { md: 2 }, pt: 2, pb: 4 }}>
+                    <HeroPreviewCard darkMode={darkMode} onCardClick={(item) => { setSelectedItem(item); setModalOpen(true); }} />
+                  </Box>
+                </Grid>
               )}
             </Grid>
           </Box>
@@ -977,8 +887,6 @@ const addToast = useCallback((msg: string, type: 'success' | 'info') => {
 
         {/* CONTENT */}
         <Box sx={{ maxWidth: 1200, mx: 'auto', px: { xs: 2, md: 4 }, py: 5 }}>
-
-          {/* Stats */}
           <Grid container spacing={2} sx={{ mb: 4 }}>
             {[
               { label: 'Total Listings', value: MOCK_DATA.length, color: '#4f46e5', sub: 'opportunities' },
@@ -997,29 +905,13 @@ const addToast = useCallback((msg: string, type: 'success' | 'info') => {
             ))}
           </Grid>
 
-          {/* Tabs */}
           <Tabs value={activeTab} onChange={(_, v) => setActiveTab(v)} sx={{ mb: 3, '& .MuiTabs-indicator': { bgcolor: '#4f46e5', height: 3, borderRadius: 2 }, '& .MuiTab-root': { color: darkMode ? '#475569' : '#94a3b8', fontWeight: 700, textTransform: 'none', fontSize: '0.95rem' }, '& .Mui-selected': { color: '#4f46e5 !important' } }}>
             <Tab label="All Opportunities" />
             <Tab label={`Saved${bookmarkCount > 0 ? ` (${bookmarkCount})` : ''}`} />
           </Tabs>
 
-          {/* Glassmorphism filter bar + view toggle */}
           {!isMobile ? (
-            <Box sx={{
-              display: 'flex', gap: 2, flexWrap: 'wrap', mb: 2.5,
-              p: 2, borderRadius: 3,
-              // Glassmorphism
-              bgcolor: darkMode ? 'rgba(26,26,46,0.7)' : 'rgba(255,255,255,0.7)',
-              backdropFilter: 'blur(12px)',
-              border: `1px solid ${darkMode ? '#ffffff10' : '#e8edf5'}`,
-              boxShadow: darkMode
-                ? '0 4px 24px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.05)'
-                : '0 4px 24px rgba(79,70,229,0.06), inset 0 1px 0 rgba(255,255,255,0.8)',
-              background: darkMode
-                ? 'linear-gradient(135deg, rgba(26,26,46,0.8), rgba(13,13,26,0.6))'
-                : 'linear-gradient(135deg, rgba(255,255,255,0.9), rgba(248,250,252,0.7))',
-              alignItems: 'center',
-            }}>
+            <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', mb: 2.5, p: 2, borderRadius: 3, backdropFilter: 'blur(12px)', border: `1px solid ${darkMode ? '#ffffff10' : '#e8edf5'}`, boxShadow: darkMode ? '0 4px 24px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.05)' : '0 4px 24px rgba(79,70,229,0.06), inset 0 1px 0 rgba(255,255,255,0.8)', background: darkMode ? 'linear-gradient(135deg, rgba(26,26,46,0.8), rgba(13,13,26,0.6))' : 'linear-gradient(135deg, rgba(255,255,255,0.9), rgba(248,250,252,0.7))', alignItems: 'center' }}>
               <FormControl size="small" sx={{ minWidth: 145 }}><InputLabel>Category</InputLabel>
                 <Select value={category} label="Category" onChange={(e) => setCategory(e.target.value)}>
                   <MenuItem value="All">All Categories</MenuItem><MenuItem value="Internship">Internship</MenuItem><MenuItem value="Student Club">Student Club</MenuItem><MenuItem value="Part-time">Part-time</MenuItem>
@@ -1045,17 +937,14 @@ const addToast = useCallback((msg: string, type: 'success' | 'info') => {
               </FormControl>
               <FormControlLabel control={<Switch checked={paidOnly} onChange={(e) => setPaidOnly(e.target.checked)} sx={{ '& .MuiSwitch-switchBase.Mui-checked': { color: '#4f46e5' }, '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': { bgcolor: '#4f46e5' } }} />}
                 label={<Typography variant="body2" sx={{ fontWeight: 700, color: darkMode ? '#94a3b8' : '#64748b' }}>Paid only</Typography>} sx={{ ml: 0 }} />
-              {/* View toggle */}
               <Box sx={{ ml: 'auto', display: 'flex', gap: 0.5, bgcolor: darkMode ? '#0d0d1a' : '#f1f5f9', borderRadius: 1.5, p: 0.4 }}>
                 <Tooltip title="Grid view">
-                  <IconButton size="small" onClick={() => setListView(false)}
-                    sx={{ borderRadius: 1.2, bgcolor: !listView ? '#4f46e5' : 'transparent', color: !listView ? '#fff' : (darkMode ? '#475569' : '#94a3b8'), '&:hover': { bgcolor: !listView ? '#4f46e5' : (darkMode ? '#ffffff10' : '#e2e8f0') }, transition: 'all 0.15s' }}>
+                  <IconButton size="small" onClick={() => setListView(false)} sx={{ borderRadius: 1.2, bgcolor: !listView ? '#4f46e5' : 'transparent', color: !listView ? '#fff' : (darkMode ? '#475569' : '#94a3b8'), '&:hover': { bgcolor: !listView ? '#4f46e5' : (darkMode ? '#ffffff10' : '#e2e8f0') }, transition: 'all 0.15s' }}>
                     <GridViewIcon sx={{ fontSize: 17 }} />
                   </IconButton>
                 </Tooltip>
                 <Tooltip title="List view">
-                  <IconButton size="small" onClick={() => setListView(true)}
-                    sx={{ borderRadius: 1.2, bgcolor: listView ? '#4f46e5' : 'transparent', color: listView ? '#fff' : (darkMode ? '#475569' : '#94a3b8'), '&:hover': { bgcolor: listView ? '#4f46e5' : (darkMode ? '#ffffff10' : '#e2e8f0') }, transition: 'all 0.15s' }}>
+                  <IconButton size="small" onClick={() => setListView(true)} sx={{ borderRadius: 1.2, bgcolor: listView ? '#4f46e5' : 'transparent', color: listView ? '#fff' : (darkMode ? '#475569' : '#94a3b8'), '&:hover': { bgcolor: listView ? '#4f46e5' : (darkMode ? '#ffffff10' : '#e2e8f0') }, transition: 'all 0.15s' }}>
                     <ViewListIcon sx={{ fontSize: 17 }} />
                   </IconButton>
                 </Tooltip>
@@ -1078,7 +967,6 @@ const addToast = useCallback((msg: string, type: 'success' | 'info') => {
             </Box>
           )}
 
-          {/* Active filter chips */}
           {activeFilters.length > 0 && (
             <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mb: 2, alignItems: 'center' }}>
               <Typography variant="caption" sx={{ color: '#94a3b8', display: 'flex', alignItems: 'center', gap: 0.5, fontWeight: 600 }}><FilterListIcon sx={{ fontSize: 14 }} /> Active:</Typography>
@@ -1087,13 +975,11 @@ const addToast = useCallback((msg: string, type: 'success' | 'info') => {
             </Box>
           )}
 
-          {/* Results count */}
           <Typography variant="body2" sx={{ color: darkMode ? '#334155' : '#94a3b8', mb: 3, fontWeight: 600 }}>
             Showing <Box component="span" sx={{ fontWeight: 800, color: darkMode ? '#64748b' : '#64748b' }}>{filteredData.length}</Box> of <Box component="span" sx={{ fontWeight: 800, color: darkMode ? '#64748b' : '#64748b' }}>{sourceData.length}</Box> opportunities
             {sortBy !== 'default' && <Box component="span" sx={{ color: '#4f46e5', fontWeight: 700 }}> · sorted by {sortBy.replace('-', ' ')}</Box>}
           </Typography>
 
-          {/* Grid / List */}
           <Grid container spacing={listView ? 1.5 : 2.5}>
             {loading
               ? Array.from({ length: 6 }).map((_, i) => (
@@ -1115,7 +1001,7 @@ const addToast = useCallback((msg: string, type: 'success' | 'info') => {
                     ) : (
                       <>
                         <Typography sx={{ fontSize: '3rem', mb: 1.5 }}>🔍</Typography>
-                        <Typography variant="h6" sx={{ fontWeight: 800, color: darkMode ? '#334155' : '#cbd5e1', mb: 1 }}>No results for {`“${search}”`}</Typography>
+                        <Typography variant="h6" sx={{ fontWeight: 800, color: darkMode ? '#334155' : '#cbd5e1', mb: 1 }}>No results for {`"${search}"`}</Typography>
                         <Typography variant="body2" sx={{ color: darkMode ? '#1e293b' : '#94a3b8', mb: 3 }}>Try adjusting your filters or search something else.</Typography>
                         <Button variant="outlined" onClick={() => setSearch('')} sx={{ borderRadius: 2, borderColor: '#4f46e5', color: '#4f46e5', textTransform: 'none', fontWeight: 700, mb: suggestions.length > 0 ? 3 : 0 }}>Clear search</Button>
                         {suggestions.length > 0 && (

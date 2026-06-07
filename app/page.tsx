@@ -489,7 +489,7 @@ function OpportunityCard({ item, bookmarked, onToggleBookmark, onClick, darkMode
   if (listView) {
     return (
       <Box sx={{ position: 'relative', borderRadius: 2.5, overflow: 'hidden' }}>
-        <Box sx={{ position: 'absolute', inset: 0, borderRadius: 2.5, bgcolor: bookmarked ? '#dc262610' : '#4f46e510', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', pr: 2 }}>
+        <Box sx={{ position: 'absolute', inset: 0, borderRadius: 2.5, bgcolor: bookmarked ? '#dc262610' : '#4f46e510', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', pr: 2, opacity: swiping ? 1 : 0, transition: 'opacity 0.2s' }}>
           <BookmarkIcon sx={{ color: bookmarked ? '#dc2626' : '#4f46e5', fontSize: 24 }} />
         </Box>
         <Box
@@ -538,7 +538,7 @@ function OpportunityCard({ item, bookmarked, onToggleBookmark, onClick, darkMode
 
   return (
     <Box sx={{ position: 'relative', borderRadius: 3, overflow: 'hidden' }}>
-      <Box sx={{ position: 'absolute', inset: 0, borderRadius: 3, bgcolor: bookmarked ? '#dc262615' : '#4f46e515', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', pr: 2.5 }}>
+      <Box sx={{ position: 'absolute', inset: 0, borderRadius: 3, bgcolor: bookmarked ? '#dc262615' : '#4f46e515', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', pr: 2.5, opacity: swiping ? 1 : 0, transition: 'opacity 0.2s' }}>
         <BookmarkIcon sx={{ color: bookmarked ? '#dc2626' : '#4f46e5', fontSize: 28 }} />
       </Box>
       <Card
